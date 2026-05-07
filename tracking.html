@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your SentrySafeTransport package in real-time.">
+    <title>Tracking Details - SentrySafeTransport</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        @keyframes slide-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-slide-in-up { animation: slide-in-up 0.5s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-surface">
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-border sticky top-0 z-50 shadow-sm">
+        <nav class="max-w-7xl mx-auto flex items-center justify-start px-4 sm:px-6 lg:px-8 py-4">
+            <!-- Logo -->
+            <a href="landing_page.html" class="flex items-center gap-3">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SentrySafeTransport logo">
+                    <rect width="48" height="48" rx="12" fill="#DC2626"/>
+                    <path d="M24 12L32 18V30L24 36L16 30V18L24 12Z" fill="white"/>
+                    <path d="M24 18L28 21V27L24 30L20 27V21L24 18Z" fill="#DC2626"/>
+                    <circle cx="24" cy="24" r="3" fill="white"/>
+                </svg>
+                <div>
+                    <h1 class="text-xl font-bold text-text-primary">SentrySafeTransport</h1>
+                    <p class="text-xs text-text-secondary">Secure Delivery Solutions</p>
+                </div>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Tracking Content -->
+    <main class="section-container">
+        <div id="tracking-content" class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl border border-border overflow-hidden">
+            <!-- Header -->
+            <div class="p-6 border-b border-border">
+                <h2 class="text-2xl font-bold text-text-primary">Tracking Details</h2>
+                <p id="trackingIdDisplay" class="text-text-secondary font-mono"></p>
+            </div>
+
+            <!-- Body -->
+            <div id="trackingBody" class="p-6 md:p-8">
+                <!-- Content will be injected by JS -->
+            </div>
+
+             <!-- Footer -->
+            <div class="p-6 bg-surface border-t border-border text-center">
+                <a href="landing_page.html#contact" class="btn-primary">Contact Support</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function runTrackingLogic() {
+            const trackingIdDisplay = document.getElementById('trackingIdDisplay');
+            const params = new URLSearchParams(window.location.search);
+            const trackingId = params.get('id');
+
+            if (!trackingId) {
+                trackingIdDisplay.textContent = 'No Tracking ID provided.';
+                trackingBody.innerHTML = `<div class="text-center p-8">
+                    <h3 class="text-xl font-semibold text-text-primary mb-2">Invalid Tracking ID</h3>
+                    <p class="text-text-secondary mb-6">Please return to the homepage and enter a valid tracking ID.</p>
+                    <a href="landing_page.html" class="btn-primary">Go to Homepage</a>
+                </div>`;
+                return;
+            }
+
+            trackingIdDisplay.textContent = trackingId.toUpperCase();
+
+            // Simulate a loading state
+            trackingBody.innerHTML = '<p class="text-center text-text-secondary p-8">Loading tracking details...</p>';
+
+            setTimeout(() => {
+                let content = '';
+                if (trackingId.toLowerCase() === 'yuh293jfht') {
+                    content = `
+                        <div class="mb-6 p-4 bg-primary-lighter rounded-lg text-center">
+                            <p class="font-semibold text-primary">Estimated Delivery</p>
+                            <p class="text-2xl font-bold text-text-primary">Dec 14, 2025</p>
+                            <p class="text-text-secondary">By 3:00 PM – 4:00 PM</p>
+                        </div>
+                        <ul class="space-y-6 border-l-2 border-border ml-3">
+                            <li class="relative pl-4 opacity-0 timeline-item">
+                                <p class="font-semibold text-text-secondary">Accepted at Origin Facility</p>
+                                <p class="text-sm text-text-secondary">Los Angeles, CA 90012</p>
+                                <p class="text-xs text-text-tertiary mt-1">Dec 9, 2025, 1:00–4:00 PM <br> (Package picked up from sender and inducted into the Los Angeles Main P&DC.)</p>
+                            </li>
+                            <li class="relative pl-4 opacity-0 timeline-item">
+                                <p class="font-semibold text-text-secondary">Departed from Facility</p>
+                                <p class="text-sm text-text-secondary">Los Angeles, CA</p>
+                                <p class="text-xs text-text-tertiary mt-1">Dec 10, 2025, 7:45 PM <br> (Package departed LAX Air Mail Center for Seattle)</p>
+                            </li>
+                            <li class="relative pl-4 opacity-0 timeline-item">
+                                <p class="font-semibold text-text-secondary">Arrived at Facility</p>
+                                <p class="text-sm text-text-secondary">Seattle, WA</p>
+                                <p class="text-xs text-text-tertiary mt-1">Dec 12, 2025, 5:00 PM</p>
+                            </li>
+                            <li class="relative pl-4 opacity-0 timeline-item">
+                                <div class="flex items-center gap-2">
+                                    <p class="font-bold text-primary">Package Processing</p>
+                                    <svg id="infoIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500 cursor-pointer" viewBox="0 0 20 20" fill="currentColor" aria-label="More information">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <p class="text-sm text-text-secondary">Seattle, WA</p>
+                                <p class="text-xs text-text-tertiary mt-1">Dec 13, 2025, 5:20 AM</p>
+                                <div id="infoBox" class="mt-2 p-4 bg-yellow-100 border border-yellow-300 rounded-lg">
+                                    <p class="text-sm text-yellow-800">Due to the value of the package, payment must be made before the delivery of the package.</p>
+                                    <a href="index 2.html" class="inline-block mt-3 px-4 py-2 bg-red-600 text-white text-sm font-semibold rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500" style="background-color: #DC2626;">
+                                        Proceed to Payment
+                                    </a>
+                                </div>
+                            </li>
+                            <li class="relative pl-4 opacity-0 timeline-item">
+                                <p class="font-semibold text-text-primary">Out for Delivery</p>
+                                <p class="text-sm text-text-secondary">Bremerton, WA 983
+                                <p class="text-xs text-text-tertiary mt-1">Dec 14, 2025, 1:15 PM</p>
+                            </li>
+                        </ul>
+                    `;
+                } else {
+                    content = `<div class="text-center p-8">
+                        <h3 class="text-xl font-semibold text-text-primary mb-2">Tracking Information</h3>
+                        <p class="text-text-secondary">Status: In Transit</p>
+                        <p class="text-text-secondary">Location: Distribution Center, Chicago</p>
+                        <p class="text-text-secondary mb-6">Estimated Delivery: Tomorrow, 2:30 PM - 4:30 PM</p>
+                        <a href="landing_page.html" class="btn-primary">Track Another Package</a>
+                    </div>`;
+                }
+
+                trackingBody.innerHTML = content;
+
+                // Animate timeline items if they exist
+                const timelineItems = trackingBody.querySelectorAll('.timeline-item');
+                if (timelineItems.length > 0) {
+                    timelineItems.forEach((item, index) => {
+                        item.style.animationDelay = `${index * 150}ms`;
+                        item.classList.add('animate-slide-in-up');
+                    });
+
+                    const infoIcon = document.getElementById('infoIcon');
+                    const infoBox = document.getElementById('infoBox');
+                    if (infoIcon && infoBox) {
+                        infoIcon.addEventListener('click', () => {
+                            infoBox.classList.toggle('hidden');
+                        });
+                    }
+                }
+            }, 1000);
+        }
+
+        window.addEventListener('pageshow', (event) => {
+            // Re-run logic if the page is shown from the back-forward cache
+            if (event.persisted) {
+                runTrackingLogic();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', runTrackingLogic);
+    </script>
+
+<script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
+</body>
+</html>

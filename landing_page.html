@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your packages with SentrySafeTransport - 99.8% on-time delivery rate with real-time updates and complete security. Trusted by 500,000+ customers.">
+    <title>SentryTracker - Secure Package Tracking with Real-Time Updates | SentrySafeTransport</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        @keyframes slide-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-slide-in-up { animation: slide-in-up 0.5s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-white">
+    
+    <!-- Website Update Notification Banner -->
+    <div id="updateBanner" class="bg-primary text-white py-3 px-4 relative">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 flex-1">
+                <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1255cf8fa-1764656742509.png" alt="Notification bell icon" class="w-5 h-5">
+                <p class="text-sm md:text-base font-medium text-white">
+                    <span class="font-bold">New Update:</span> Enhanced tracking features now live! Experience faster updates, delivery photos, and improved GPS accuracy.
+                </p>
+            </div>
+            <button onclick="document.getElementById('updateBanner').style.display='none'" class="text-white hover:text-red-100 transition-colors" aria-label="Close notification banner">
+                <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1554e9426-1764677494627.png" alt="Close icon" class="w-5 h-5">
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-border sticky top-0 z-50 shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SentrySafeTransport logo">
+                        <rect width="48" height="48" rx="12" fill="#DC2626"/>
+                        <path d="M24 12L32 18V30L24 36L16 30V18L24 12Z" fill="white"/>
+                        <path d="M24 18L28 21V27L24 30L20 27V21L24 18Z" fill="#DC2626"/>
+                        <circle cx="24" cy="24" r="3" fill="white"/>
+                    </svg>
+                    <div>
+                        <h1 class="text-xl font-bold text-text-primary">SentrySafeTransport</h1>
+                        <p class="text-xs text-text-secondary">Secure Delivery Solutions</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#services" class="text-text-secondary hover:text-primary transition-colors font-medium">Services</a>
+                    <a href="#tracking" class="text-text-secondary hover:text-primary transition-colors font-medium">Track Package</a>
+                    <a href="#testimonials" class="text-text-secondary hover:text-primary transition-colors font-medium">Reviews</a>
+                    <a href="#faq" class="text-text-secondary hover:text-primary transition-colors font-medium">FAQ</a>
+                    <a href="#contact" class="btn-primary">Get Quote</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-text-primary" aria-label="Toggle mobile menu">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1bd13d883-1764678164691.png" alt="Menu icon" class="w-6 h-6">
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-border pt-4">
+                <div class="flex flex-col gap-4">
+                    <a href="#services" class="text-text-secondary hover:text-primary transition-colors font-medium">Services</a>
+                    <a href="#tracking" class="text-text-secondary hover:text-primary transition-colors font-medium">Track Package</a>
+                    <a href="#testimonials" class="text-text-secondary hover:text-primary transition-colors font-medium">Reviews</a>
+                    <a href="#faq" class="text-text-secondary hover:text-primary transition-colors font-medium">FAQ</a>
+                    <a href="#contact" class="btn-primary w-full text-center">Get Quote</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative bg-gradient-to-br from-red-50 via-white to-red-50 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#DC2626" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-32">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="text-center lg:text-left animate-fade-in">
+                    <div class="inline-flex items-center gap-2 bg-primary-lighter text-primary px-4 py-2 rounded-full mb-6">
+                        <img src="https://img.rocket.new/generatedImages/rocket_gen_img_16247f6c6-1764658715408.png" alt="Security shield icon" class="w-5 h-5">
+                        <span class="text-sm font-semibold">Trusted by 500,000+ Customers</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-text-primary mb-6 leading-tight">
+                        Track Your Package with Complete <span class="text-primary">Security & Peace of Mind</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-text-secondary mb-8 max-w-2xl mx-auto lg:mx-0">
+                        99.8% On-Time Delivery Rate with Real-Time Updates Every Step. Experience the most secure and transparent package tracking service.
+                    </p>
+
+                    <!-- Tracking Input - Hero -->
+                    <div id="tracking" class="bg-white rounded-2xl shadow-xl p-6 md:p-8 border-2 border-primary/10 mb-8">
+                        <form id="heroTrackingForm" class="space-y-4">
+                            <div class="relative">
+                                <label for="heroTrackingId" class="block text-sm font-semibold text-text-primary mb-2">Enter Your Tracking ID</label>
+                                <div class="relative">
+                                    <input 
+                                        type="text" 
+                                        id="heroTrackingId" 
+                                        name="trackingId"
+                                        placeholder="e.g., SST-2025-123456789" 
+                                        class="input-field tracking-input text-lg pr-12"
+                                        required
+                                        pattern="[a-zA-Z0-9-]+"
+                                        aria-label="Package tracking ID input field"
+                                    >
+                                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1bb2d91ef-1764826755080.png" alt="Package icon" class="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary w-full text-lg py-4 cta-shadow flex items-center justify-center gap-2">
+                                <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1fc629f44-1764682195194.png" alt="Search icon" class="w-6 h-6">
+                                Track Package Now
+                            </button>
+                        </form>
+                        <p class="text-xs text-text-tertiary mt-3 text-center">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1befe0cb2-1764857425169.png" alt="Lock icon" class="inline w-4 h-4 mr-1">
+                            Your tracking information is encrypted and secure
+                        </p>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6">
+                        <div class="flex items-center gap-2">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating icon" class="w-5 h-5">
+                            <span class="font-semibold text-text-primary">4.9/5</span>
+                            <span class="text-text-secondary text-sm">(12,450 reviews)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_13f95b2a0-1764835924761.png" alt="Fast delivery truck icon" class="w-5 h-5">
+                            <span class="font-semibold text-text-primary">24/7 Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="relative animate-slide-up">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img 
+                            src="https://img.rocket.new/generatedImages/rocket_gen_img_1fc19b318-1764868117350.png" 
+                            alt="Professional delivery person holding secure package with tracking device, representing reliable package delivery service"
+                            class="w-full h-auto object-cover"
+                            loading="eager"
+                            onerror="this.src='https://images.pexels.com/photos/4246120/pexels-photo-4246120.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;"
+                        >
+                        <!-- Floating Stats Card -->
+                        <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg">
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <p class="text-2xl font-bold text-primary">99.8%</p>
+                                    <p class="text-xs text-text-secondary">On-Time</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-primary">500K+</p>
+                                    <p class="text-xs text-text-secondary">Delivered</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-primary">24/7</p>
+                                    <p class="text-xs text-text-secondary">Support</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Agitation Section -->
+    <section id="problem" class="section-container bg-surface">
+        <div class="max-w-4xl mx-auto text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                Tired of Package Delivery Anxiety?
+            </h2>
+            <p class="text-lg text-text-secondary">
+                You're not alone. Thousands of customers face these frustrations daily.
+            </p>
+        </div>
+
+        <!-- Animated Statistics -->
+        <div class="grid md:grid-cols-3 gap-8 mb-12">
+            <div class="card text-center hover:border-primary/30 transition-all">
+                <div class="w-16 h-16 bg-error-light rounded-full flex items-center justify-center mx-auto mb-4">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1eb5255f9-1765059886281.png" alt="Lost package icon" class="w-8 h-8">
+                </div>
+                <p class="text-4xl font-bold text-primary mb-2">73%</p>
+                <p class="text-text-secondary">Worry about lost packages</p>
+            </div>
+            <div class="card text-center hover:border-primary/30 transition-all">
+                <div class="w-16 h-16 bg-warning-light rounded-full flex items-center justify-center mx-auto mb-4">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1304f4b3e-1764670657036.png" alt="Delay alert icon" class="w-8 h-8">
+                </div>
+                <p class="text-4xl font-bold text-primary mb-2">68%</p>
+                <p class="text-text-secondary">Frustrated by lack of updates</p>
+            </div>
+            <div class="card text-center hover:border-primary/30 transition-all">
+                <div class="w-16 h-16 bg-primary-lighter rounded-full flex items-center justify-center mx-auto mb-4">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1ea16033d-1764659045894.png" alt="Security concern icon" class="w-8 h-8">
+                </div>
+                <p class="text-4xl font-bold text-primary mb-2">81%</p>
+                <p class="text-text-secondary">Concerned about package security</p>
+            </div>
+        </div>
+
+        <!-- Interactive Concern Selector -->
+        <div class="card max-w-3xl mx-auto">
+            <h3 class="text-xl font-semibold text-text-primary mb-4 text-center">What's Your Biggest Shipping Concern?</h3>
+            <div class="space-y-3">
+                <label class="flex items-center gap-3 p-4 border-2 border-border rounded-lg cursor-pointer hover:border-primary transition-all">
+                    <input type="radio" name="concern" value="lost" class="w-5 h-5 text-primary">
+                    <span class="flex-1 font-medium text-text-primary">Lost or stolen packages</span>
+                    <span class="text-text-tertiary text-sm">42%</span>
+                </label>
+                <label class="flex items-center gap-3 p-4 border-2 border-border rounded-lg cursor-pointer hover:border-primary transition-all">
+                    <input type="radio" name="concern" value="delays" class="w-5 h-5 text-primary">
+                    <span class="flex-1 font-medium text-text-primary">Unexpected delivery delays</span>
+                    <span class="text-text-tertiary text-sm">35%</span>
+                </label>
+                <label class="flex items-center gap-3 p-4 border-2 border-border rounded-lg cursor-pointer hover:border-primary transition-all">
+                    <input type="radio" name="concern" value="updates" class="w-5 h-5 text-primary">
+                    <span class="flex-1 font-medium text-text-primary">No real-time tracking updates</span>
+                    <span class="text-text-tertiary text-sm">23%</span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+      
+    </section>
+
+    </section>
+
+    <!-- Customer Testimonials Section -->
+    <section id="testimonials" class="section-container bg-white">
+        <div class="max-w-4xl mx-auto text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                Trusted by Thousands of Happy Customers
+            </h2>
+            <p class="text-lg text-text-secondary">
+                Real stories from real customers who switched to SentrySafeTransport.
+            </p>
+        </div>
+
+        <!-- Testimonials Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card">
+                <div class="flex items-center gap-3 mb-4">
+                    <img 
+                        src="https://img.rocket.new/generatedImages/rocket_gen_img_1e41acd9e-1764664250923.png" 
+                        alt="Portrait of Sarah Johnson, satisfied customer and small business owner"
+                        class="w-12 h-12 rounded-full object-cover"
+                        loading="lazy"
+                        onerror="this.src='https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=200'; this.onerror=null;"
+                    >
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-text-primary">Sarah Johnson</h4>
+                        <p class="text-sm text-text-secondary">Small Business Owner</p>
+                    </div>
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1b4ced6da-1764653058368.png" alt="LinkedIn verification icon" class="w-5 h-5">
+                </div>
+                <div class="flex gap-1 mb-3">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                </div>
+                <p class="text-text-secondary text-sm mb-3">
+                    "Switched from my previous carrier after losing two packages. SentrySafeTransport's real-time tracking gives me complete peace of mind. My customers love the delivery updates!"
+                </p>
+                <p class="text-xs text-text-tertiary">Verified Purchase • 3 months ago</p>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card">
+                <div class="flex items-center gap-3 mb-4">
+                    <img 
+                        src="https://img.rocket.new/generatedImages/rocket_gen_img_1f683e81c-1763296551731.png" 
+                        alt="Portrait of Michael Chen, satisfied customer and e-commerce manager"
+                        class="w-12 h-12 rounded-full object-cover"
+                        loading="lazy"
+                        onerror="this.src='https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=200'; this.onerror=null;"
+                    >
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-text-primary">Michael Chen</h4>
+                        <p class="text-sm text-text-secondary">E-commerce Manager</p>
+                    </div>
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1b4ced6da-1764653058368.png" alt="LinkedIn verification icon" class="w-5 h-5">
+                </div>
+                <div class="flex gap-1 mb-3">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                </div>
+                <p class="text-text-secondary text-sm mb-3">
+                    "The 99.8% on-time rate isn't just marketing - it's real. We ship 200+ packages monthly and have had zero issues. The insurance coverage is also unbeatable."
+                </p>
+                <p class="text-xs text-text-tertiary">Verified Purchase • 6 months ago</p>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card">
+                <div class="flex items-center gap-3 mb-4">
+                    <img 
+                        src="https://img.rocket.new/generatedImages/rocket_gen_img_1882bdd54-1763294200845.png" 
+                        alt="Portrait of Emily Rodriguez, satisfied customer and online shopper"
+                        class="w-12 h-12 rounded-full object-cover"
+                        loading="lazy"
+                        onerror="this.src='https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=200'; this.onerror=null;"
+                    >
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-text-primary">Emily Rodriguez</h4>
+                        <p class="text-sm text-text-secondary">Frequent Online Shopper</p>
+                    </div>
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1b4ced6da-1764653058368.png" alt="LinkedIn verification icon" class="w-5 h-5">
+                </div>
+                <div class="flex gap-1 mb-3">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1e466b790-1764675883337.png" alt="Star rating" class="w-5 h-5">
+                </div>
+                <p class="text-text-secondary text-sm mb-3">
+                    "I used to stress about every delivery. Now I get SMS updates and can watch my package on the map. The delivery photo feature is genius - no more porch pirates!"
+                </p>
+                <p class="text-xs text-text-tertiary">Verified Purchase • 2 months ago</p>
+            </div>
+        </div>
+
+        <!-- Video Testimonial Section -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Indicators & Statistics Section -->
+    <section id="trust" class="section-container bg-primary text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <circle cx="10" cy="10" r="2" fill="white"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#dots)"/>
+            </svg>
+        </div>
+
+        <div class="relative">
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    Trusted by Industry Leaders
+                </h2>
+                <p class="text-lg text-red-100">
+                    Certified, verified, and recognized for excellence in secure package delivery.
+                </p>
+            </div>
+
+            <!-- Live Statistics Dashboard -->
+            <div class="grid md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
+                    <p class="text-4xl md:text-5xl font-bold mb-2">500K+</p>
+                    <p class="text-red-100">Packages Delivered</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
+                    <p class="text-4xl md:text-5xl font-bold mb-2">99.8%</p>
+                    <p class="text-red-100">On-Time Delivery</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
+                    <p class="text-4xl md:text-5xl font-bold mb-2">4.9/5</p>
+                    <p class="text-red-100">Customer Rating</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
+                    <p class="text-4xl md:text-5xl font-bold mb-2">24/7</p>
+                    <p class="text-red-100">Support Available</p>
+                </div>
+            </div>
+
+            <!-- Security Certifications -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 mb-12">
+                <h3 class="text-2xl font-bold text-center mb-8">Security Certifications & Compliance</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-3">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_17e13b5ad-1764653058933.png" alt="ISO 9001 certification badge" class="w-10 h-10">
+                        </div>
+                        <p class="font-semibold">ISO 9001</p>
+                        <p class="text-sm text-red-100">Certified</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-3">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1c1d9ce8e-1764676184826.png" alt="SSL security certification badge" class="w-10 h-10">
+                        </div>
+                        <p class="font-semibold">SSL Secured</p>
+                        <p class="text-sm text-red-100">256-bit Encryption</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-3">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_18f225c2c-1764845490449.png" alt="DOT compliance certification badge" class="w-10 h-10">
+                        </div>
+                        <p class="font-semibold">DOT Compliant</p>
+                        <p class="text-sm text-red-100">Fully Licensed</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-3">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_18e2b505a-1764789052779.png" alt="BBB accreditation badge" class="w-10 h-10">
+                        </div>
+                        <p class="font-semibold">BBB A+</p>
+                        <p class="text-sm text-red-100">Accredited</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partner Logos -->
+            <div class="text-center">
+                <h3 class="text-xl font-semibold mb-6">Trusted by Leading E-commerce Platforms</h3>
+                <div class="flex flex-wrap items-center justify-center gap-8 opacity-80">
+                    <div class="bg-white rounded-lg px-6 py-3">
+                        <p class="text-text-primary font-bold text-lg">Shopify</p>
+                    </div>
+                    <div class="bg-white rounded-lg px-6 py-3">
+                        <p class="text-text-primary font-bold text-lg">WooCommerce</p>
+                    </div>
+                    <div class="bg-white rounded-lg px-6 py-3">
+                        <p class="text-text-primary font-bold text-lg">Amazon</p>
+                    </div>
+                    <div class="bg-white rounded-lg px-6 py-3">
+                        <p class="text-text-primary font-bold text-lg">eBay</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section-container bg-white">
+        <div class="max-w-4xl mx-auto text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                Frequently Asked Questions
+            </h2>
+            <p class="text-lg text-text-secondary">
+                Get instant answers to common questions about tracking and delivery.
+            </p>
+        </div>
+
+        <!-- FAQ Search -->
+        <div class="max-w-2xl mx-auto mb-12">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    id="faqSearch" 
+                    placeholder="Search for answers..." 
+                    class="input-field pr-12"
+                    aria-label="Search FAQ questions"
+                >
+                <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1fc629f44-1764682195194.png" alt="Search icon" class="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+            </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="max-w-3xl mx-auto space-y-4">
+            <details class="card group">
+                <summary class="cursor-pointer font-semibold text-text-primary flex items-center justify-between">
+                    <span>How do I track my package?</span>
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_134527d73-1764634747549.png" alt="Expand icon" class="w-6 h-6 group-open:rotate-180 transition-transform">
+                </summary>
+                <p class="mt-4 text-text-secondary">
+                    Simply enter your tracking ID in the search box at the top of this page. You'll receive instant access to real-time GPS location, delivery status, and estimated arrival time. You can also track via SMS by texting your tracking ID to (555) 123-4567.
+                </p>
+            </details>
+
+            <details class="card group">
+                <summary class="cursor-pointer font-semibold text-text-primary flex items-center justify-between">
+                    <span>What if my package is delayed?</span>
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_134527d73-1764634747549.png" alt="Expand icon" class="w-6 h-6 group-open:rotate-180 transition-transform">
+                </summary>
+                <p class="mt-4 text-text-secondary">
+                    If your package is delayed beyond the estimated delivery window, you're automatically eligible for our money-back guarantee. Contact our 24/7 support team at (555) 123-4567 or support@sentrysafetransport.com, and we'll process your refund within 24 hours.
+                </p>
+            </details>
+
+            <details class="card group">
+                <summary class="cursor-pointer font-semibold text-text-primary flex items-center justify-between">
+                    <span>What happens if I'm not home for delivery?</span>
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_134527d73-1764634747549.png" alt="Expand icon" class="w-6 h-6 group-open:rotate-180 transition-transform">
+                </summary>
+                <p class="mt-4 text-text-secondary">
+                    Our drivers will attempt delivery up to three times at no extra charge. You can also schedule a specific delivery time, authorize signature-free delivery, or redirect to a nearby pickup location through your tracking portal. We'll send SMS alerts 30 minutes before each delivery attempt.
+                </p>
+            </details>
+
+
+    <!-- Contact & Support Section -->
+    <section id="contact" class="section-container bg-surface">
+        <div class="max-w-4xl mx-auto text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                Need Help? We're Here 24/7
+            </h2>
+            <p class="text-lg text-text-secondary">
+                Our dedicated support team is always ready to assist you.
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Phone Support -->
+            
+                </a>
+                <p class="text-xs text-text-tertiary mt-2">
+                    <span class="inline-flex items-center gap-1">
+                        <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+                        Avg. wait time: 45 seconds
+                    </span>
+                </p>
+            </div>
+
+            <!-- Email Support -->
+            <div class="card text-center hover:shadow-lg transition-all">
+                <div class="w-16 h-16 bg-primary-lighter rounded-full flex items-center justify-center mx-auto mb-4">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_147acef7f-1764925478993.png" alt="Email support icon" class="w-8 h-8">
+                </div>
+                <h4 class="text-lg font-semibold text-text-primary mb-2">Email Us</h4>
+                <p class="text-text-secondary text-sm mb-4">Get a response within 2 hours</p>
+                <a href="mailto:support@sentrysafetransport.com" class="text-primary font-semibold hover:text-primary-light transition-colors break-all">
+                    support@sentrysafetransport.com
+                </a>
+                <p class="text-xs text-text-tertiary mt-2">
+                    Response time: 2 hours or less
+                </p>
+            </div>
+
+            <!-- Live Chat -->
+            <div class="card text-center hover:shadow-lg transition-all">
+                <div class="w-16 h-16 bg-primary-lighter rounded-full flex items-center justify-center mx-auto mb-4">
+                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1ee120376-1764721436345.png" alt="Live chat support icon" class="w-8 h-8">
+                </div>
+                <h4 class="text-lg font-semibold text-text-primary mb-2">Live Chat</h4>
+                <p class="text-text-secondary text-sm mb-4">Chat with an agent now</p>
+                <button onclick="alert('Live chat feature coming soon!')" class="btn-primary">
+                    Start Chat
+                </button>
+                <p class="text-xs text-text-tertiary mt-2">
+                    <span class="inline-flex items-center gap-1">
+                        <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+                        3 agents available
+                    </span>
+                </p>
+            </div>
+        </div>
+
+
+    <!-- Urgency & CTA Section -->
+    <section class="section-container bg-gradient-to-br from-primary to-primary-light text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="urgency-pattern" width="60" height="60" patternUnits="userSpaceOnUse">
+                        <circle cx="30" cy="30" r="2" fill="white"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#urgency-pattern)"/>
+            </svg>
+        </div>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SentrySafeTransport footer logo">
+                            <rect width="48" height="48" rx="12" fill="#DC2626"/>
+                            <path d="M24 12L32 18V30L24 36L16 30V18L24 12Z" fill="white"/>
+                            <path d="M24 18L28 21V27L24 30L20 27V21L24 18Z" fill="#DC2626"/>
+                            <circle cx="24" cy="24" r="3" fill="white"/>
+                        </svg>
+                        <div>
+                            <h3 class="font-bold text-lg">SentrySafeTransport</h3>
+                            <p class="text-xs text-gray-400">Secure Delivery Solutions</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">
+                        Trusted by 500,000+ customers for secure, reliable package delivery with real-time tracking.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="Facebook">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_18d457356-1764678165046.png" alt="Facebook icon" class="w-5 h-5">
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="Twitter">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_19b8088c1-1764670651908.png" alt="Twitter icon" class="w-5 h-5">
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="Instagram">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1f97f5c3f-1764677494753.png" alt="Instagram icon" class="w-5 h-5">
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="LinkedIn">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_192ad5050-1764655967582.png" alt="LinkedIn icon" class="w-5 h-5">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#tracking" class="hover:text-white transition-colors">Track Package</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Shipping Services</a></li>
+                        <li><a href="#testimonials" class="hover:text-white transition-colors">Customer Reviews</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Pricing Calculator</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">File a Claim</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Shipping Guide</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-semibold mb-4">Stay Updated</h4>
+                    <p class="text-sm text-gray-400 mb-4">
+                        Get delivery tips and exclusive offers delivered to your inbox.
+                    </p>
+                    <form class="space-y-3">
+                        <input 
+                            type="email" 
+                            placeholder="Your email address" 
+                            class="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
+                            aria-label="Newsletter email subscription"
+                        >
+                        <button type="submit" class="w-full bg-primary hover:bg-primary-light text-white font-semibold px-4 py-2 rounded-lg transition-colors">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/10 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-sm text-gray-400">
+                        © 2025 SentrySafeTransport. All Rights Reserved.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-6 text-sm text-gray-400">
+                        <a href="javascript:void(0)" class="hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a>
+                        <a href="javascript:void(0)" class="hover:text-white transition-colors">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t-2 border-primary shadow-lg p-4 md:hidden z-40">
+        <div class="flex gap-3">
+            <a href="#tracking" class="flex-1 bg-primary text-white font-semibold py-3 rounded-lg text-center">
+                Track Package
+            </a>
+            <a href="#contact" class="flex-1 bg-white text-primary font-semibold py-3 rounded-lg border-2 border-primary text-center">
+                Get Quote
+            </a>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hero Tracking Form
+        document.getElementById('heroTrackingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const trackingId = document.getElementById('heroTrackingId').value;
+            
+            // Show loading state
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<img src="https://api.iconify.design/mdi/loading.svg?color=white" alt="Loading" class="w-6 h-6 animate-spin mx-auto"> Tracking...';
+            button.disabled = true;
+
+            // Simulate tracking lookup
+            setTimeout(() => {
+                // Redirect to the new tracking page with the ID as a query parameter
+                window.location.href = `tracking.html?id=${trackingId}`;
+            }, 1500);
+        });
+
+        // Pricing Calculator
+        document.getElementById('pricingCalculator').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const quoteResult = document.getElementById('quoteResult');
+            
+            // Show loading state
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            button.textContent = 'Calculating...';
+            button.disabled = true;
+
+            // Simulate calculation
+            setTimeout(() => {
+                quoteResult.classList.remove('hidden');
+                quoteResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                button.textContent = originalText;
+                button.disabled = false;
+            }, 1000);
+        });
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            button.textContent = 'Sending...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                alert('Thank you for contacting us! We\'ll respond within 2 hours.');
+                this.reset();
+                button.textContent = originalText;
+                button.disabled = false;
+            }, 1000);
+        });
+
+        // FAQ Search
+        document.getElementById('faqSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const faqItems = document.querySelectorAll('details');
+            
+            faqItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Countdown Timer (Demo)
+        function updateCountdown() {
+            const hours = document.querySelectorAll('.bg-white\\/20')[0];
+            const minutes = document.querySelectorAll('.bg-white\\/20')[1];
+            const seconds = document.querySelectorAll('.bg-white\\/20')[2];
+            
+            if (hours && minutes && seconds) {
+                let h = parseInt(hours.querySelector('p').textContent);
+                let m = parseInt(minutes.querySelector('p').textContent);
+                let s = parseInt(seconds.querySelector('p').textContent);
+                
+                s--;
+                if (s < 0) {
+                    s = 59;
+                    m--;
+                    if (m < 0) {
+                        m = 59;
+                        h--;
+                        if (h < 0) h = 23;
+                    }
+                }
+                
+                hours.querySelector('p').textContent = h.toString().padStart(2, '0');
+                minutes.querySelector('p').textContent = m.toString().padStart(2, '0');
+                seconds.querySelector('p').textContent = s.toString().padStart(2, '0');
+            }
+        }
+        
+        setInterval(updateCountdown, 1000);
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .testimonial-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+<script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
+</body>
+</html>

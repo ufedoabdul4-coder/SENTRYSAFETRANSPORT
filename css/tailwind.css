@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Colors - Bold red for CTAs and conversion moments */
+    --color-primary: #DC2626; /* red-600 */
+    --color-primary-light: #EF4444; /* red-500 */
+    --color-primary-lighter: #FEE2E2; /* red-100 */
+    
+    /* Secondary Colors - Lighter red for hover states and accents */
+    --color-secondary: #EF4444; /* red-500 */
+    --color-secondary-light: #FCA5A5; /* red-300 */
+    
+    /* Accent Colors - Subtle red tint for form focus states */
+    --color-accent: #FEE2E2; /* red-100 */
+    --color-accent-light: #FEF2F2; /* red-50 */
+    
+    /* Background Colors - Pure white for maximum trust and cleanliness */
+    --color-background: #FFFFFF; /* white */
+    --color-surface: #F9FAFB; /* gray-50 */
+    --color-surface-dark: #F3F4F6; /* gray-100 */
+    
+    /* Text Colors - High contrast for instant readability */
+    --color-text-primary: #111827; /* gray-900 */
+    --color-text-secondary: #6B7280; /* gray-500 */
+    --color-text-tertiary: #9CA3AF; /* gray-400 */
+    
+    /* Status Colors */
+    --color-success: #10B981; /* green-500 */
+    --color-success-light: #D1FAE5; /* green-100 */
+    --color-warning: #F59E0B; /* amber-500 */
+    --color-warning-light: #FEF3C7; /* amber-100 */
+    --color-error: #EF4444; /* red-500 */
+    --color-error-light: #FEE2E2; /* red-100 */
+    
+    /* Border Colors */
+    --color-border: #E5E7EB; /* gray-200 */
+    --color-border-light: #F3F4F6; /* gray-100 */
+    --color-border-dark: #D1D5DB; /* gray-300 */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-text-primary;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-extrabold;
+    font-weight: 800;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold;
+    font-weight: 700;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl lg:text-4xl font-semibold;
+    font-weight: 600;
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl font-semibold;
+    font-weight: 600;
+  }
+
+  p {
+    @apply text-base md:text-lg text-text-secondary;
+    font-weight: 400;
+  }
+
+  button {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  input, textarea, select {
+    @apply transition-all duration-200 ease-in-out;
+  }
+}
+
+@layer components {
+  /* CTA Button Styles */
+  .btn-primary {
+    @apply bg-primary text-white font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-primary-light hover:shadow-lg transition-all duration-200 ease-in-out;
+    font-weight: 600;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-secondary-light hover:shadow-lg transition-all duration-200 ease-in-out;
+    font-weight: 600;
+  }
+
+  /* Form Input Styles */
+  .input-field {
+    @apply w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-3 focus:ring-primary/10 focus:border-primary transition-all duration-200 ease-in-out;
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-white rounded-lg border border-border p-6 shadow-sm hover:shadow-md transition-all duration-200 ease-in-out;
+  }
+
+  /* Section Container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20;
+  }
+
+  /* Tracking Input Focus */
+  .tracking-input:focus {
+    @apply ring-3 ring-primary/10 border-primary;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+  }
+
+  /* CTA Shadow */
+  .cta-shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .cta-shadow:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Loading Animation */
+  .loading-spinner {
+    @apply animate-spin rounded-full border-4 border-surface border-t-primary;
+  }
+
+  /* Trust Badge */
+  .trust-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-surface rounded-full text-sm font-medium text-text-secondary;
+    font-weight: 500;
+  }
+
+  /* Testimonial Card */
+  .testimonial-card {
+    @apply bg-white rounded-lg border border-border p-6 shadow-sm;
+  }
+
+  /* Status Badge */
+  .status-success {
+    @apply inline-flex items-center gap-1 px-3 py-1 bg-success-light text-success rounded-full text-sm font-medium;
+    font-weight: 500;
+  }
+
+  .status-warning {
+    @apply inline-flex items-center gap-1 px-3 py-1 bg-warning-light text-warning rounded-full text-sm font-medium;
+    font-weight: 500;
+  }
+
+  .status-error {
+    @apply inline-flex items-center gap-1 px-3 py-1 bg-error-light text-error rounded-full text-sm font-medium;
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+  /* Custom Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Text Utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Focus Visible */
+  .focus-visible-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  }
+}
